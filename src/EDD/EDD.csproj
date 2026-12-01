@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!--
+      PerMonitorV2 让进程直接使用物理像素坐标：
+      WinForms 的 Location/Size 和 GetWindowRect 返回值就在同一个坐标系里，
+      不需要再乘除缩放比。缺了它进程会跑在 DPI 虚拟化下，
+      两个坐标系差 1.25 倍，窗口会被摆到桌面中间。
+    -->
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>EDD</AssemblyName>
+    <RootNamespace>EDD</RootNamespace>
+    <Product>EDD</Product>
+    <AssemblyTitle>EDD — 外设电量</AssemblyTitle>
+    <Version>1.0.0</Version>
+    <Company>EDD</Company>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ApplicationIcon>Assets\edd.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\edd.ico" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

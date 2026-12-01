@@ -1,0 +1,8 @@
+/_recon/
+/_bt/
+/dist/
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
